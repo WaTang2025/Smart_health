@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>飲料包裝分類器</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <h1>飲料包裝分類器</h1>
+      <p>支援：<strong>攝像頭即時辨識</strong> 和 <strong>圖片上傳辨識</strong></p>
+    </section>
+
+    <section class="controls">
+      <div class="button-group">
+        <button id="start-webcam">啟動攝像頭</button>
+        <button id="stop-webcam" disabled>停止攝像頭</button>
+        <label class="upload-button">
+          上傳圖片
+          <input id="image-upload" type="file" accept="image/*" />
+        </label>
+      </div>
+      <div class="status" id="status">正在載入模型，請稍候...</div>
+    </section>
+
+    <section class="preview-grid">
+      <div class="preview-card">
+        <h2>攝像頭畫面</h2>
+        <div id="webcam-container" class="preview-box">
+          <div class="placeholder">請按「啟動攝像頭」</div>
+        </div>
+      </div>
+      <div class="preview-card">
+        <h2>上傳圖片</h2>
+        <div class="preview-box image-preview" id="image-preview-box">
+          <img id="image-preview" alt="上傳預覽" />
+          <div class="placeholder">請選擇一張圖片</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-card">
+      <div class="result-header">
+        <div>
+          <p>目前辨識結果</p>
+          <h2 id="prediction-label">等待辨識...</h2>
+        </div>
+        <div class="confidence-value" id="top-confidence">--</div>
+      </div>
+      <div class="confidence-list" id="confidence-list"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.18.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

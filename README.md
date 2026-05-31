@@ -1,1 +1,44 @@
-# Beverage packaging classification
+# 飲料包裝分類前端範例
+
+這是一個純前端的飲料包裝分類器，支援：
+
+- 攝像頭即時辨識
+- 圖片上傳辨識
+- 顯示每個類別的信心值
+- 顯示最終辨識結果
+
+## 目前模型
+
+模型放在 `model/` 資料夾內，包含：
+
+- `model/model.json`
+- `model/metadata.json`
+
+類別標籤包含：
+
+- 鋁罐
+- 紙盒
+- 鋁箔包
+- 寶特瓶
+
+## 使用方式
+
+建議用本地靜態伺服器開啟：
+
+```bash
+cd /workspaces/Beverage_packaging_classification
+python3 -m http.server 8000
+```
+
+然後瀏覽器開啟：
+
+```
+http://127.0.0.1:8000/
+```
+
+## 功能
+
+- 按下「啟動攝像頭」啟用即時辨識
+- 按下「停止攝像頭」關閉攝像頭
+- 上傳圖片後立即進行分類
+- 右方顯示每個類別的信心值與最佳預測結果
